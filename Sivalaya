@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sivalaya Yoga Center Palani</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-deep:    #0d4a4a;
+    --teal-mid:     #1a6b6b;
+    --teal-bright:  #2a9090;
+    --teal-light:   #4dbdbd;
+    --teal-pale:    #d0f0f0;
+    --teal-mist:    #eaf8f8;
+    --gold:         #c9a84c;
+    --cream:        #faf7f2;
+    --text-dark:    #0d2e2e;
+    --text-mid:     #2e5656;
+    --white:        #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: var(--cream); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,74,74,0.95); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 62px;
+  }
+  nav .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--teal-pale); letter-spacing: .04em; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--teal-pale); text-decoration: none; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; transition: opacity .2s; }
+  nav ul a:hover { opacity: 1; }
+
+  /* ── SECTION 1: HERO ── */
+  #hero {
+    position: relative; height: 100vh; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--teal-deep) 0%, var(--teal-mid) 50%, #0e3f3f 100%);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1400&q=80');
+    background-size: cover; background-position: center;
+    opacity: .18; mix-blend-mode: luminosity;
+  }
+  /* Decorative mandala ring */
+  .mandala-ring {
+    position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    border: 1px solid rgba(77,189,189,0.25);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: spin-slow 40s linear infinite;
+  }
+  .mandala-ring::before {
+    content: ''; position: absolute; inset: 20px; border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.2);
+  }
+  .mandala-ring::after {
+    content: ''; position: absolute; inset: 50px; border-radius: 50%;
+    border: 1px solid rgba(77,189,189,0.15);
+  }
+  @keyframes spin-slow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .hero-content { position: relative; text-align: center; color: var(--white); padding: 0 1rem; }
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem; display: block;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 300; line-height: 1.05; color: var(--white);
+    text-shadow: 0 2px 40px rgba(0,0,0,.4);
+  }
+  .hero-title em { font-style: italic; color: var(--teal-light); }
+  .hero-sub {
+    margin-top: 1.4rem; font-size: 1rem; font-weight: 300; letter-spacing: .06em;
+    color: rgba(255,255,255,.7);
+  }
+  .hero-divider {
+    margin: 1.8rem auto; width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: rgba(255,255,255,.45); font-size: .72rem; letter-spacing: .1em;
+  }
+  .scroll-hint .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); animation: bounce 1.8s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  /* ── SHARED SECTION STYLES ── */
+  section { padding: 96px 5vw; }
+  .section-label {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--teal-bright); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300; color: var(--teal-deep); line-height: 1.15;
+  }
+  .gold-line { width: 48px; height: 2px; background: var(--gold); margin: 1.2rem 0 2rem; }
+
+  /* ── SECTION 2: FOUNDER ── */
+  #founder { background: var(--white); }
+  .founder-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center;
+  }
+  .founder-img-wrap {
+    position: relative;
+  }
+  .founder-img-wrap::before {
+    content: ''; position: absolute; top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 2px solid var(--teal-pale); border-radius: 4px; z-index: 0;
+  }
+  .founder-img {
+    position: relative; z-index: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--teal-mid), var(--teal-deep));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .founder-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--teal-mid) 0%, var(--teal-deep) 100%);
+    border-radius: 4px; position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--teal-pale);
+  }
+  .founder-placeholder svg { width: 80px; height: 80px; opacity: .5; }
+  .founder-placeholder span { margin-top: 1rem; font-size: .8rem; letter-spacing: .1em; opacity: .6; }
+
+  .founder-text .section-title { margin-bottom: 0; }
+  .founder-name-accent {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic;
+    color: var(--teal-bright); display: block; margin-top: .3rem;
+  }
+  .founder-bio {
+    color: var(--text-mid); line-height: 1.85; font-size: .95rem; font-weight: 300;
+  }
+  .founder-bio p + p { margin-top: 1rem; }
+  .credential-row { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+  .credential { text-align: center; }
+  .credential .num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600;
+    color: var(--teal-deep); line-height: 1;
+  }
+  .credential .lbl { font-size: .72rem; letter-spacing: .1em; color: var(--text-mid); text-transform: uppercase; margin-top: .2rem; }
+
+  /* ── SECTION 3: BENEFITS ── */
+  #benefits { background: var(--teal-deep); }
+  #benefits .section-label { color: var(--teal-light); }
+  #benefits .section-title { color: var(--white); }
+  #benefits .gold-line { background: var(--gold); }
+  .benefits-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .benefit-card {
+    position: relative; overflow: hidden; border-radius: 6px;
+    aspect-ratio: 4/3;
+    background: var(--teal-mid);
+    transition: transform .35s ease, box-shadow .35s ease;
+    cursor: default;
+  }
+  .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  .benefit-card img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: .55; transition: opacity .4s;
+  }
+  .benefit-card:hover img { opacity: .4; }
+  .benefit-card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,74,74,.92) 0%, transparent 60%);
+  }
+  .benefit-card .card-content {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 1.4rem 1.2rem;
+  }
+  .benefit-icon { font-size: 1.6rem; display: block; margin-bottom: .5rem; }
+  .benefit-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--white); font-weight: 400;
+  }
+  .benefit-desc {
+    font-size: .78rem; color: rgba(255,255,255,.7); margin-top: .3rem; line-height: 1.6; font-weight: 300;
+  }
+
+  /* ── SECTION 4: CLASSES ── */
+  #classes { background: var(--teal-mist); }
+  .classes-header { max-width: 1100px; margin: 0 auto 3rem; }
+  .classes-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .class-card {
+    background: var(--white); border-radius: 8px;
+    overflow: hidden; box-shadow: 0 4px 20px rgba(13,74,74,.08);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .class-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(13,74,74,.15); }
+  .class-thumb {
+    width: 100%; aspect-ratio: 16/10; object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, var(--teal-light), var(--teal-mid));
+  }
+  .class-thumb-placeholder {
+    width: 100%; aspect-ratio: 16/10;
+    display: flex; align-items: center; justify-content: center; font-size: 3rem;
+  }
+  .class-body { padding: 1.2rem 1.4rem 1.6rem; }
+  .class-tag {
+    display: inline-block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal-bright); border: 1px solid var(--teal-light); border-radius: 2px;
+    padding: .18rem .5rem; margin-bottom: .7rem;
+  }
+  .class-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 400;
+    color: var(--teal-deep); line-height: 1.2;
+  }
+  .class-desc { font-size: .83rem; color: var(--text-mid); margin-top: .5rem; line-height: 1.7; font-weight: 300; }
+  .class-link {
+    display: inline-block; margin-top: 1rem; font-size: .78rem; color: var(--teal-bright);
+    text-decoration: none; letter-spacing: .08em; border-bottom: 1px solid var(--teal-light);
+    padding-bottom: .1rem; transition: color .2s, border-color .2s;
+  }
+  .class-link:hover { color: var(--teal-deep); border-color: var(--teal-deep); }
+
+  /* ── SECTION 5: CONTACT ── */
+  #contact { background: var(--white); padding-bottom: 0; }
+  .contact-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch;
+    border-radius: 10px 10px 0 0; overflow: hidden;
+    box-shadow: 0 8px 50px rgba(13,74,74,.12);
+  }
+  .contact-left { background: var(--teal-deep); padding: 3.5rem 3rem; color: var(--white); }
+  .contact-left .section-label { color: var(--teal-light); }
+  .contact-left .section-title { color: var(--white); font-size: 2rem; }
+  .contact-left .gold-line { }
+  .address-block { margin-bottom: 2rem; }
+  .address-block h4 {
+    font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--teal-light); margin-bottom: .6rem;
+  }
+  .address-block p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,.85); font-weight: 300; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: .8rem; margin-bottom: 1rem;
+    font-size: .9rem; color: rgba(255,255,255,.8); font-weight: 300;
+  }
+  .contact-detail .icon { font-size: 1rem; margin-top: .1rem; flex-shrink: 0; }
+  .contact-right { min-height: 460px; }
+  .contact-right iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #061e1e; color: rgba(255,255,255,.45);
+    text-align: center; padding: 1.6rem 2rem;
+    font-size: .78rem; letter-spacing: .05em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .founder-inner, .contact-inner { grid-template-columns: 1fr; }
+    .contact-right { min-height: 300px; }
+    .benefits-grid, .classes-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .benefits-grid, .classes-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Sivalaya Yoga</span>
+  <ul>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── SECTION 1: HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="mandala-ring"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Palani · Tamil Nadu · Est. 2010</span>
+    <h1 class="hero-title">Sivalaya<br><em>Yoga Center</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Where breath becomes wisdom · Where posture becomes prayer</p>
+  </div>
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- ── SECTION 2: FOUNDER ── -->
+<section id="founder">
+  <div class="founder-inner">
+    <div class="founder-img-wrap">
+      <div class="founder-placeholder">
+        <!-- Silhouette icon -->
+        <svg viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lotus pose silhouette -->
+          <circle cx="50" cy="28" r="18" fill="currentColor"/>
+          <ellipse cx="50" cy="90" rx="38" ry="28" fill="currentColor"/>
+          <path d="M12 90 Q50 55 88 90" fill="currentColor"/>
+          <path d="M12 90 Q10 115 30 118 Q50 122 70 118 Q90 115 88 90" fill="currentColor"/>
+        </svg>
+        <span>Founder Photo</span>
+      </div>
+    </div>
+    <div class="founder-text">
+      <p class="section-label">Our Founder</p>
+      <h2 class="section-title">
+        Sri. <span class="founder-name-accent">Sivakumar</span>
+      </h2>
+      <div class="gold-line"></div>
+      <div class="founder-bio">
+        <p>With over two decades of devoted practice and teaching, Guru Sivakumar is a celebrated yoga master rooted in the ancient traditions of South India. Born and raised in the spiritual heartland of Palani, he began his yogic journey at the age of twelve under the guidance of revered masters at the foothills of the Murugan temple.</p>
+        <p>Trained in classical Hatha, therapeutic yoga, and traditional pranayama, Sivakumar ji has dedicated his life to making yoga accessible to all — from children to seniors, from athletes to those seeking healing. His teaching philosophy blends ancient wisdom with practical, everyday wellbeing, guiding hundreds of students toward balance of body, breath, and mind.</p>
+        <p>He is a certified yoga therapist and has conducted workshops across Tamil Nadu, with a mission to preserve the purity of authentic yogic traditions while nurturing a modern, inclusive practice at Sivalaya Yoga Center.</p>
+      </div>
+      <div class="credential-row">
+        <div class="credential">
+          <div class="num">20+</div>
+          <div class="lbl">Years Teaching</div>
+        </div>
+        <div class="credential">
+          <div class="num">500+</div>
+          <div class="lbl">Students Trained</div>
+        </div>
+        <div class="credential">
+          <div class="num">6</div>
+          <div class="lbl">Disciplines Offered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3: BENEFITS ── -->
+<section id="benefits">
+  <p class="section-label" style="max-width:1100px;margin:0 auto .5rem;">Why Yoga</p>
+  <h2 class="section-title" style="max-width:1100px;margin:0 auto;">The Gifts of<br>Consistent Practice</h2>
+  <div class="gold-line" style="max-width:1100px;margin:1.2rem auto 2.5rem;"></div>
+
+  <div class="benefits-grid">
+
+    <div class="benefit-card">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=70" alt="Flexibility">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="benefit-icon">🌿</span>
+        <div class="benefit-name">Flexibility & Strength</div>
+        <div class="benefit-desc">Lengthen muscles, lubricate joints, and build a resilient, balanced body.</div>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="https://images.unsplash.com/photo-1588286840104-8957b019727f?w=600&q=70" alt="Stress Relief">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="benefit-icon">🧘</span>
+        <div class="benefit-name">Stress Relief</div>
+        <div class="benefit-desc">Activate the parasympathetic nervous system and quiet the restless mind.</div>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=70" alt="Breath">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="benefit-icon">💨</span>
+        <div class="benefit-name">Breath & Vitality</div>
+        <div class="benefit-desc">Pranayama expands lung capacity and fuels every cell with prana.</div>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70" alt="Mental Clarity">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="benefit-icon">✨</span>
+        <div class="benefit-name">Mental Clarity</div>
+        <div class="benefit-desc">Sharpen focus, improve memory, and cultivate a clear, steady awareness.</div>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="https://images.unsplash.com/photo-1499728603263-13726abce5fd?w=600&q=70" alt="Heart Health">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="benefit-icon">❤️</span>
+        <div class="benefit-name">Heart Health</div>
+        <div class="benefit-desc">Lower blood pressure and improve circulation through mindful movement.</div>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=600&q=70" alt="Inner Peace">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="benefit-icon">🌅</span>
+        <div class="benefit-name">Inner Peace</div>
+        <div class="benefit-desc">Build equanimity that carries from the mat into every corner of your life.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 4: CLASSES ── -->
+<section id="classes">
+  <div class="classes-header">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our Classes</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="classes-grid">
+
+    <div class="class-card">
+      <div class="class-thumb-placeholder" style="background:linear-gradient(135deg,#1a6b6b,#0d4a4a);">🪵</div>
+      <div class="class-body">
+        <span class="class-tag">Props-Based</span>
+        <div class="class-name">Stick Yoga</div>
+        <div class="class-desc">Using a wooden stick as a guide and support, this practice deepens alignment, improves posture, and strengthens the spine with graceful precision.</div>
+        <a href="#contact" class="class-link">Enquire →</a>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="class-thumb-placeholder" style="background:linear-gradient(135deg,#2a9090,#1a6b6b);">🪢</div>
+      <div class="class-body">
+        <span class="class-tag">Aerial</span>
+        <div class="class-name">Rope Yoga</div>
+        <div class="class-desc">Wall-mounted ropes allow deeper stretches and inversions that decompress the spine and develop extraordinary body awareness and balance.</div>
+        <a href="#contact" class="class-link">Enquire →</a>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="class-thumb-placeholder" style="background:linear-gradient(135deg,#0d4a4a,#2a9090);">🌬️</div>
+      <div class="class-body">
+        <span class="class-tag">Breath Work</span>
+        <div class="class-name">Pranayama</div>
+        <div class="class-desc">Classical breathing techniques — Nadi Shodhana, Kapalabhati, Bhramari — that purify energy channels and awaken vitality from within.</div>
+        <a href="#contact" class="class-link">Enquire →</a>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="class-thumb-placeholder" style="background:linear-gradient(135deg,#1a6b6b,#0e3f3f);">🧘</div>
+      <div class="class-body">
+        <span class="class-tag">Mindfulness</span>
+        <div class="class-name">Meditation</div>
+        <div class="class-desc">Guided dhyana sessions to train present-moment awareness, dissolve mental chatter, and access states of deep stillness and clarity.</div>
+        <a href="#contact" class="class-link">Enquire →</a>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="class-thumb-placeholder" style="background:linear-gradient(135deg,#4dbdbd,#1a6b6b);">🥁</div>
+      <div class="class-body">
+        <span class="class-tag">Movement</span>
+        <div class="class-name">Rhythm Yoga</div>
+        <div class="class-desc">A joyful fusion of yoga asanas with rhythmic movement and music that builds coordination, lifts mood, and makes practice a celebration.</div>
+        <a href="#contact" class="class-link">Enquire →</a>
+      </div>
+    </div>
+
+    <div class="class-card">
+      <div class="class-thumb-placeholder" style="background:linear-gradient(135deg,#0d4a4a,#4dbdbd);">🎨</div>
+      <div class="class-body">
+        <span class="class-tag">Performance</span>
+        <div class="class-name">Artistic Yoga</div>
+        <div class="class-desc">Where discipline meets creativity — expressive sequences inspired by classical dance, acrobatics, and the aesthetic grace of traditional art forms.</div>
+        <a href="#contact" class="class-link">Enquire →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 5: CONTACT & MAP ── -->
+<section id="contact" style="padding-top:96px;padding-bottom:0;">
+  <div style="max-width:1100px;margin:0 auto 2.5rem;">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Visit the Center</h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="contact-inner" style="max-width:1100px;margin:0 auto;">
+    <div class="contact-left">
+      <p class="section-label">Location</p>
+      <h3 class="section-title" style="font-size:1.7rem;color:#fff;">Sivalaya Yoga Center</h3>
+      <div class="gold-line"></div>
+
+      <div class="address-block">
+        <h4>Address</h4>
+        <p>Sivalaya Yoga Center<br>Itteri Road<br>Palani — 624 601<br>Dindigul District, Tamil Nadu</p>
+      </div>
+
+      <div class="contact-detail">
+        <span class="icon">🕐</span>
+        <div>
+          <strong style="display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-light);margin-bottom:.2rem;">Class Timings</strong>
+          Morning: 6:00 AM – 9:00 AM<br>Evening: 5:00 PM – 7:30 PM
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="icon">📞</span>
+        <div>
+          <strong style="display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-light);margin-bottom:.2rem;">Phone</strong>
+          +91 98765 43210
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span class="icon">✉️</span>
+        <div>
+          <strong style="display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-light);margin-bottom:.2rem;">Email</strong>
+          sivalayayoga@gmail.com
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <a href="https://maps.google.com/?q=Palani,Tamil+Nadu" target="_blank"
+          style="display:inline-block;padding:.7rem 1.6rem;background:var(--gold);color:#061e1e;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:3px;font-weight:500;transition:opacity .2s;"
+          onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          Get Directions
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <iframe
+        src="https://maps.google.com/maps?q=Itteri+Road+Palani+Tamil+Nadu&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        title="Sivalaya Yoga Center Location"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Sivalaya Yoga Center</span>, Palani &nbsp;·&nbsp; Crafted with 🌿 for every seeker</p>
+</footer>
+
+</body>
+</html>
